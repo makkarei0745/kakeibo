@@ -50,7 +50,7 @@ pnpm exec wrangler deploy
 アプリは `https://<project>.pages.dev/api/v1/...` にアクセスします。  
 **`kakeibo-api.*.workers.dev` だけ**では Cookie が別オリジンになり、ログインが壊れます。
 
-リポジトリに **`functions/api/[[path]].ts`** があり、`/api/*` を Worker に転送します。
+`/api/*` は **`apps/web/public/_worker.js`**（ビルド後 `dist/_worker.js`）または **`functions/`** で Worker `kakeibo-api` に転送します。
 
 **Pages プロジェクト名: `Kakeibo`**（URL は多くの場合 `https://kakeibo.pages.dev`）
 
@@ -70,7 +70,7 @@ pnpm exec wrangler deploy
 
 ログインが「リクエストに失敗しました」だけのとき:
 
-1. `/api/health` が JSON の `ok` か確認（SPA の HTML なら `functions/` 未デプロイ or `_routes.json` 未反映）
+1. `/api/health` が JSON の `ok` か確認（SPA の HTML なら `_routes.json` で `/api` を exclude していないか確認 — **`include` は `/api/*` のみ**が正しい）
 2. **Bindings** の Variable が **`KAKEIBO_API`** か（`API` など別名は NG）
 3. Worker の **`ALLOWED_ORIGINS`** = `https://<Production>`（末尾スラッシュなし）
 4. 本番 D1 にユーザーが無い → 先に **新規登録**（`REGISTRATION_DISABLED` が `true` なら Worker 変数を外す）
