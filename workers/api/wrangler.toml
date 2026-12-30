@@ -1,0 +1,26 @@
+name = "kakeibo-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kakeibo"
+database_id = "0e8f4aa0-ed8c-4310-97e1-92dc33ef424c"
+migrations_dir = "../../migrations/d1"
+
+[vars]
+WEBAUTHN_RP_NAME = "家計簿"
+
+[triggers]
+crons = ["5 15 * * *"]
+
+[dev]
+port = 8787
+
+# ステージング例: wrangler deploy --env staging
+[env.staging]
+name = "kakeibo-api-staging"
+vars = { REGISTRATION_DISABLED = "false" }
+
+[env.staging.triggers]
+crons = ["5 15 * * *"]

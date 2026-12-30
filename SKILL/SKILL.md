@@ -1,0 +1,1 @@
+../.cursor/skills/kakeibo-master-prompt/SKILL.md

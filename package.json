@@ -1,0 +1,21 @@
+{
+  "name": "kakeibo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:web": "pnpm --filter @kakeibo/web dev",
+    "dev:api": "pnpm --filter @kakeibo/api dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "test:api:integration": "pnpm --filter @kakeibo/api test:integration",
+    "test:e2e": "playwright test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
