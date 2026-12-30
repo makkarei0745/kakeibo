@@ -10,7 +10,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   if (!context.env.KAKEIBO_API) {
     return new Response(
       JSON.stringify({
-        error: 'Service binding KAKEIBO_API is not configured on this Pages project.',
+        error: {
+          code: 'SERVICE_BINDING_MISSING',
+          message:
+            'Pages に Service binding（KAKEIBO_API → kakeibo-api）がありません。Settings → Bindings を確認し再デプロイしてください。',
+        },
       }),
       { status: 503, headers: { 'content-type': 'application/json' } },
     );

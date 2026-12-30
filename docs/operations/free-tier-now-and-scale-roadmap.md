@@ -54,18 +54,27 @@ pnpm exec wrangler deploy
 
 **Pages プロジェクト名: `Kakeibo`**（URL は多くの場合 `https://kakeibo.pages.dev`）
 
-1. GitHub に `functions/` を **push**（空コミットでも可）
-2. **Workers & Pages** → **Kakeibo** → **Settings** → **Bindings**
+1. GitHub に `functions/`・`wrangler.toml`（ルート）・`apps/web/public/_routes.json` を **push**
+2. **Settings → Builds** の **Root directory** は **空**（リポジトリルート）。`apps/web` だけの場合は `apps/web/functions/` も参照される
+3. **Workers & Pages** → **Kakeibo** → **Settings** → **Bindings**
 3. **Add** → **Service binding**
    - **Variable name**: `KAKEIBO_API`（コードと一致させる）
    - **Service**: `kakeibo-api`
    - Production / Preview 両方に付ける
 4. **Deployments** → 最新を **Retry**（バインディングは再デプロイ後に有効）
 
-確認:
+確認（**ダッシュボードの Production URL** に置き換え。`kakeibo.pages.dev` と違うことがあります）:
 
-- `https://kakeibo.pages.dev/api/health` → `{"ok":true}` 相当
-- `https://kakeibo.pages.dev/` でログイン
+- `https://<Production>/api/health` → `{"ok":true}`（HTML や 404 なら API 未到達）
+- `https://<Production>/` でログイン
+
+ログインが「リクエストに失敗しました」だけのとき:
+
+1. `/api/health` が JSON の `ok` か確認（SPA の HTML なら `functions/` 未デプロイ or `_routes.json` 未反映）
+2. **Bindings** の Variable が **`KAKEIBO_API`** か（`API` など別名は NG）
+3. Worker の **`ALLOWED_ORIGINS`** = `https://<Production>`（末尾スラッシュなし）
+4. 本番 D1 にユーザーが無い → 先に **新規登録**（`REGISTRATION_DISABLED` が `true` なら Worker 変数を外す）
+5. **`SESSION_SECRET`** が Worker に設定済みか
 
 カスタムドメインがなくても、**Pages ホスト + Service binding** で無料運用できます。
 

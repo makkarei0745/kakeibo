@@ -127,7 +127,12 @@ async function parseJson<T>(res: Response): Promise<T> {
   }
   if (!res.ok) {
     const err = data as ApiError;
-    throw new Error(err.error?.message ?? 'リクエストに失敗しました。');
+    const msg = err.error?.message;
+    if (msg) throw new Error(msg);
+    if (typeof (data as { error?: unknown }).error === 'string') {
+      throw new Error((data as { error: string }).error);
+    }
+    throw new Error(`リクエストに失敗しました。（HTTP ${res.status}）`);
   }
   return data as T;
 }
