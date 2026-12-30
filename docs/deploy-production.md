@@ -2,6 +2,8 @@
 
 ローカル開発（Vite プロキシ + `wrangler dev`）と本番（Pages + Worker + D1）の構成手順です。
 
+無料の `pages.dev` 運用と、将来の有料・大人数化の段階は [operations/free-tier-now-and-scale-roadmap.md](./operations/free-tier-now-and-scale-roadmap.md) を参照。
+
 ## 前提
 
 - Cloudflare アカウント（無料プラン想定）
@@ -54,8 +56,9 @@ Cron（固定費自動計上）は `wrangler.toml` の `[triggers] crons` で有
    - ビルドコマンド: `pnpm install && pnpm --filter @kakeibo/web build`
    - 出力ディレクトリ: `apps/web/dist`
 2. **カスタムドメイン** または `*.pages.dev` を `ALLOWED_ORIGINS` に含める。
-3. **ルーティング**: `/api/*` を上記 Worker に向ける（Pages の Functions 統合または Workers Routes）。
-   - 例: ゾーンルートで `your.pages.dev/api/*` → `kakeibo-api` Worker
+3. **ルーティング（無料・`pages.dev`）**: リポジトリの `functions/api/[[path]].ts` + Pages **Settings → Bindings → Service binding**
+   - Variable: `KAKEIBO_API`、Service: `kakeibo-api`（[operations/free-tier-now-and-scale-roadmap.md](./operations/free-tier-now-and-scale-roadmap.md) §4）
+3b. **ルーティング（カスタムドメインあり）**: Worker **Domains & Routes** で `your.domain/api/*` → `kakeibo-api`
 4. `public/_headers` がビルドに含まれることを確認（セキュリティヘッダー）。
 
 ## 4. WebAuthn
