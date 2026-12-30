@@ -16,6 +16,5 @@
     "@playwright/test": "^1.49.1",
     "prettier": "^3.4.2",
     "typescript": "^5.7.2"
-  },
-  "packageManager": "pnpm@12.29.0"
+  }
 }
